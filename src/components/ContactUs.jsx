@@ -113,7 +113,7 @@ const ContactUs = () => {
   };
 
   const contactInfo = {
-    email: 'rdsofteck@gmail.com',
+    email: 'contact@vrsoftec.com',
     location: 'Chennai, Tamil Nadu, India',
     workingHours: 'Mon - Sat: 9:00 AM - 6:00 PM IST'
   };
@@ -153,7 +153,7 @@ const ContactUs = () => {
     setLoading(true);
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/rdsofteck@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/contact@vrsoftec.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -359,7 +359,7 @@ const ContactUs = () => {
                 <ContactItem 
                   icon={<EmailIcon sx={{ fontSize: 32, color: '#1a237e' }} />} 
                   title="Email" 
-                  value='vrsoftec@gmail.com' 
+                  value='contact@vrsoftec.com' 
                 />
                 <ContactItem 
                   icon={<LocationOnIcon sx={{ fontSize: 32, color: '#1a237e' }} />} 
