@@ -1,201 +1,174 @@
-import React from 'react';
-import { Box, Container, Typography, Button, Grid } from '@mui/material';
-import { motion } from "framer-motion";
-import Home8 from '../assets/home-img8.jpg';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import Logo from '../assets/vrSoftec_logo.png'
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import HeroCanvas from "./HeroCanvas";
+import { IconArrow } from "./icons";
+import { scrollToId } from "../lib/smoothScroll";
+import imgAI from "../assets/media/ai-abstract.jpg";
+import imgBusiness from "../assets/media/dashboard.jpg";
+import imgWeb from "../assets/media/web-trends.jpg";
+import imgMobile from "../assets/media/mobile-apps.jpg";
 
-function Herosection() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-      },
-    },
-  };
+const MARQUEE = [
+  "Responsive Mobile Apps",
+  "Trend-Setting Websites",
+  "AI Consulting",
+  "VR Pulse — AI Outreach",
+  "Cloud & Backend",
+  "Product Engineering",
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut",
-      },
-    },
-  };
+export default function Herosection() {
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced || !rootRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".vr-hero__inner .js-hero", {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.12,
+      }).from(
+        ".vr-hero__marquee",
+        { opacity: 0, y: 20, duration: 0.8 },
+        "-=0.4"
+      );
+
+      gsap.to(".vr-hero__glow--1", {
+        yPercent: 30,
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      gsap.to(".vr-hero__glow--2", {
+        yPercent: -24,
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      gsap.to(".vr-hero__inner", {
+        y: 90,
+        opacity: 0.35,
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      gsap.to(".vr-hero__bento", {
+        yPercent: -8,
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <Box
-      id="home"
-      sx={{
-        background: 'linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%)',
-        position: 'relative',
-        overflow: 'hidden',
-        pt: { xs: 8, md: 12 },
-        pb: { xs: 8, md: 12 },
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'radial-gradient(circle at 20% 30%, rgba(29, 78, 216, 0.15) 0%, transparent 70%)',
-          pointerEvents: 'none'
-        }
-      }}
-    >
-      <Container maxWidth="lg">
-        <Grid container spacing={4} alignItems="center">
-          <Grid item xs={12} md={6} order={{ xs: 2, md: 1 }}>
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <motion.div variants={itemVariants}>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                  <img src={Logo} alt="VRSoftec" style={{ width: "60px" }} />
-                  <Typography 
-                    variant="overline" 
-                    sx={{ 
-                      color: '#1a237e',
-                      fontSize: '1.1rem',
-                      letterSpacing: 2,
-                      fontWeight: 600
-                    }}
-                  >
-                    WELCOME TO VR SOFTEC
-                  </Typography>
-                </Box>
-              </motion.div>
+    <header id="home" className="vr-hero" ref={rootRef}>
+      <HeroCanvas />
+      <div className="vr-hero__glow vr-hero__glow--1" />
+      <div className="vr-hero__glow vr-hero__glow--2" />
 
-              <motion.div variants={itemVariants}>
-                <Typography
-                  variant="h1"
-                  sx={{
-                    fontSize: { xs: '2.5rem', md: '3.5rem' },
-                    fontWeight: 700,
-                    color: '#1a237e',
-                    mb: 3,
-                    lineHeight: 1.2
-                  }}
-                >
-                  Your Trusted Technology Partner!
-                </Typography>
-              </motion.div>
+      <div className="vr-wrap">
+        <div className="vr-hero__inner">
+          <div className="vr-hero__lead">
+            <span className="vr-hero__kicker js-hero">
+              Design · Build · Automate
+            </span>
 
-              <motion.div variants={itemVariants}>
-                <Typography
-                  variant="h2"
-                  sx={{
-                    fontSize: { xs: '1.2rem', md: '1.5rem' },
-                    fontWeight: 400,
-                    color: '#424242',
-                    mb: 4,
-                    lineHeight: 1.6
-                  }}
-                >
-                  Empowering businesses through innovative technology and expert software craftsmanship. We transform ideas into powerful digital solutions.
-                </Typography>
-              </motion.div>
+            <h1 className="js-hero">
+              One team for your <span className="vr-gradient-text">business</span>,{" "}
+              <span className="vr-gradient-text">websites</span>,{" "}
+              <span className="vr-gradient-text">apps</span> and{" "}
+              <span className="vr-gradient-text">AI</span>
+            </h1>
 
-              <motion.div variants={itemVariants}>
-                <Box sx={{ display: 'flex', gap: 2 }}>
-                  <Button
-                    variant="contained"
-                    size="large"
-                    endIcon={<ArrowForwardIcon />}
-                    href="#contact"
-                    sx={{
-                      bgcolor: '#1a237e',
-                      color: 'white',
-                      px: 4,
-                      py: 1.5,
-                      fontSize: '1.1rem',
-                      '&:hover': {
-                        bgcolor: '#0d47a1',
-                        transform: 'translateY(-2px)',
-                        transition: 'all 0.3s ease'
-                      }
-                    }}
-                  >
-                    Get Started
-                  </Button>
-                  <Button
-                    variant="outlined"
-                    size="large"
-                    href="#services"
-                    sx={{
-                      borderColor: '#1a237e',
-                      color: '#1a237e',
-                      px: 4,
-                      py: 1.5,
-                      fontSize: '1.1rem',
-                      '&:hover': {
-                        borderColor: '#0d47a1',
-                        bgcolor: 'rgba(13, 71, 161, 0.04)',
-                        transform: 'translateY(-2px)',
-                        transition: 'all 0.3s ease'
-                      }
-                    }}
-                  >
-                    Our Services
-                  </Button>
-                </Box>
-              </motion.div>
-            </motion.div>
-          </Grid>
+            <p className="vr-hero__sub js-hero">
+              VRSoftec ships responsive mobile apps, trend-setting websites and
+              AI-powered software — and builds VR Pulse, autonomous AI outreach
+              that researches, writes, sends and follows up on its own.
+            </p>
 
-          <Grid item xs={12} md={6} order={{ xs: 1, md: 2 }}>
-            <motion.div
-              initial={{ opacity: 0, x: 100 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, ease: "easeInOut" }}
-              style={{
-                position: 'relative',
-                '&::after': {
-                  content: '""',
-                  position: 'absolute',
-                  top: '10%',
-                  right: '-10%',
-                  width: '80%',
-                  height: '80%',
-                  background: 'radial-gradient(circle, rgba(29, 78, 216, 0.15) 0%, transparent 70%)',
-                  zIndex: -1
-                }
-              }}
-            >
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
-                style={{
-                  borderRadius: '20px',
-                  overflow: 'hidden',
-                  boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
-                }}
+            <div className="vr-hero__cta js-hero">
+              <button className="vr-btn" onClick={() => scrollToId("#contact")}>
+                Start a project <IconArrow />
+              </button>
+              <button
+                className="vr-btn vr-btn--ghost"
+                onClick={() => scrollToId("#vr-pulse")}
               >
-                <img
-                  src={Home8}
-                  alt="VR Softec Technology Solutions"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    display: 'block',
-                  }}
-                />
-              </motion.div>
-            </motion.div>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+                Explore VR Pulse
+              </button>
+            </div>
+
+            <div className="vr-hero__trust js-hero">
+              <b>40+</b> products shipped
+              <span className="sep" />
+              <b>VR Pulse</b> in production
+              <span className="sep" />
+              Client&nbsp;· Nikura Solutions
+            </div>
+          </div>
+
+          <div className="vr-hero__art js-hero" aria-hidden="true">
+            <div className="vr-hero__art-chip">
+              <span className="vr-livedot" /> VR&nbsp;Pulse&nbsp;<b>live</b>
+            </div>
+            <div className="vr-hero__bento">
+              <figure className="vr-hero__tile vr-hero__tile--ai">
+                <img src={imgAI} alt="" loading="eager" />
+                <span>AI</span>
+              </figure>
+              <figure className="vr-hero__tile vr-hero__tile--biz">
+                <img src={imgBusiness} alt="" loading="eager" />
+                <span>Business</span>
+              </figure>
+              <figure className="vr-hero__tile vr-hero__tile--web">
+                <img src={imgWeb} alt="" loading="eager" />
+                <span>Websites</span>
+              </figure>
+              <figure className="vr-hero__tile vr-hero__tile--app">
+                <img src={imgMobile} alt="" loading="eager" />
+                <span>Apps</span>
+              </figure>
+            </div>
+          </div>
+
+          <div className="vr-hero__marquee">
+            <p className="vr-hero__marquee-label">What we do</p>
+            <div className="vr-marquee-track">
+              <span>
+                {MARQUEE.map((m) => (
+                  <span key={m}>{m}</span>
+                ))}
+              </span>
+              <span aria-hidden="true">
+                {MARQUEE.map((m) => (
+                  <span key={`${m}-2`}>{m}</span>
+                ))}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }
-
-export default Herosection;

@@ -1,371 +1,262 @@
-import React from 'react';
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
-import {
-  Box,
-  Grid,
-  Card,
-  CardContent,
-  Typography,
-  useTheme,
-  List,
-  ListItem,
-  ListItemText,
-  ListItemIcon,
-  useMediaQuery,
-  Container,
-  IconButton
-} from "@mui/material";
-import CodeIcon from "@mui/icons-material/Code";
-import StorageIcon from "@mui/icons-material/Storage";
-import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
-import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
-import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Reveal from "./Reveal";
+import { IconCheck } from "./icons";
+import { getLenis } from "../lib/smoothScroll";
+import mobileImg from "../assets/media/mobile-apps.jpg";
+import webImg from "../assets/media/web-trends.jpg";
+import dashImg from "../assets/media/dashboard.jpg";
+import analyticsImg from "../assets/media/analytics.jpg";
+import spaceImg from "../assets/media/hero-space.jpg";
+import aiImg from "../assets/media/ai-abstract.jpg";
 
-const services = [
+gsap.registerPlugin(ScrollTrigger);
+
+const SERVICES = [
   {
-    title: "Backend Development",
-    icon: StorageIcon,
+    label: "Responsive Mobile Apps",
+    title: "Responsive mobile apps",
+    image: mobileImg,
+    copy: "Native-quality iOS and Android from one team.",
     items: [
-      "RESTful API Development & Integration",
-      "Database Design & Performance Optimization",
-      "Microservices Architecture Implementation",
-      "Cloud Infrastructure (AWS/Azure/GCP)",
-      "Security Implementation & Authentication",
-      "Scalable Server Architecture"
-    ]
+      "Native iOS (Swift) and Android (Kotlin)",
+      "Cross-platform with React Native and Flutter",
+      "Layouts that fit phone, foldable and tablet",
+      "Store submission and release management",
+    ],
   },
   {
-    title: "Frontend Development",
-    icon: CodeIcon,
+    label: "Latest-Trend Websites",
+    title: "Latest-trend websites",
+    image: webImg,
+    copy: "Built like the best product companies build today.",
     items: [
-      "Responsive Web Applications with Modern UI/UX",
-      "Single Page Applications (SPA) using React/Vue/Angular",
-      "Progressive Web Apps (PWA) for Offline Access",
-      "Performance Optimization & Fast Loading",
-      "Interactive UI with Modern Animations"
-    ]
+      "Scroll-driven animation and smooth scrolling",
+      "Design systems, dark mode, fluid type",
+      "Sub-second loads, 90+ Lighthouse scores",
+      "Headless CMS, SEO and analytics built in",
+    ],
   },
   {
-    title: "Mobile App Development",
-    icon: PhoneIphoneIcon,
+    label: "Frontend Engineering",
+    title: "Frontend engineering",
+    image: dashImg,
+    copy: "Complex, data-heavy interfaces that stay fast.",
     items: [
-      "Native iOS App Development (Swift/SwiftUI)",
-      "Native Android App Development (Kotlin)",
-      "Cross-platform Apps (React Native/Flutter)",
-      "App Store & Play Store Deployment",
-      "Push Notifications & Real-time Updates",
-      "Mobile UI/UX Design"
-    ]
+      "React, Vue and Angular applications",
+      "Progressive Web Apps, installable and offline",
+      "Reusable component and design systems",
+      "Accessibility to WCAG AA standards",
+    ],
+  },
+  {
+    label: "Backend & APIs",
+    title: "Backend & APIs",
+    image: analyticsImg,
+    copy: "APIs and infrastructure that hold up under load.",
+    items: [
+      "REST and GraphQL API design",
+      "Database design and query optimization",
+      "Microservices and event-driven systems",
+      "Auth, rate limiting and background jobs",
+    ],
+  },
+  {
+    label: "Cloud & DevOps",
+    title: "Cloud & DevOps",
+    image: spaceImg,
+    copy: "Ship continuously, scale sanely, sleep at night.",
+    items: [
+      "AWS, Azure and GCP architecture",
+      "CI/CD with tests and rollbacks",
+      "Containers and infrastructure as code",
+      "Monitoring, logging and uptime SLAs",
+    ],
+  },
+  {
+    label: "AI Product Engineering",
+    title: "AI product engineering",
+    image: aiImg,
+    copy: "We build AI into production products, like VR Pulse.",
+    items: [
+      "Retrieval, agents and multi-step LLM flows",
+      "Private, self-hosted models",
+      "Research, extraction and generation pipelines",
+      "Human review, guardrails and cost control",
+    ],
   },
 ];
 
-const Services = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const [selectedService, setSelectedService] = useState(1);
-  const [isAnimating, setIsAnimating] = useState(false);
+const LAST = SERVICES.length - 1;
+const PIN_QUERY =
+  "(min-width: 900px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)";
 
-  const handleCardClick = (index) => {
-    if (!isAnimating && index !== selectedService) {
-      setIsAnimating(true);
-      setSelectedService(index);
-      setTimeout(() => setIsAnimating(false), 500);
+function Panel({ svc }) {
+  return (
+    <>
+      <div className="vr-service-panel__media">
+        <img src={svc.image} alt={svc.title} loading="lazy" />
+      </div>
+      <div className="vr-service-panel__body">
+        <h3>{svc.title}</h3>
+        <p className="vr-lead" style={{ fontSize: "1rem" }}>
+          {svc.copy}
+        </p>
+        <ul>
+          {svc.items.map((it) => (
+            <li key={it}>
+              <IconCheck />
+              <span>{it}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
+
+export default function Services() {
+  const sectionRef = useRef(null);
+  const pinRef = useRef(null);
+  const stRef = useRef(null);
+  const [active, setActive] = useState(0);
+  const [pinned, setPinned] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(PIN_QUERY).matches
+  );
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add(PIN_QUERY, () => {
+      setPinned(true);
+
+      const st = ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: "top top",
+        end: () => `+=${SERVICES.length * 440}`,
+        pin: pinRef.current,
+        pinSpacing: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const idx = Math.min(LAST, Math.round(self.progress * LAST));
+          setActive((prev) => (prev === idx ? prev : idx));
+        },
+        snap: {
+          snapTo: (v) => Math.round(v * LAST) / LAST,
+          duration: { min: 0.15, max: 0.35 },
+          ease: "power1.inOut",
+        },
+      });
+      stRef.current = st;
+
+      const t = setTimeout(() => ScrollTrigger.refresh(), 300);
+
+      return () => {
+        clearTimeout(t);
+        st.kill();
+        stRef.current = null;
+        setPinned(false);
+      };
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  const goTo = (i) => {
+    const st = stRef.current;
+    if (!st) {
+      setActive(i);
+      return;
     }
+    const y = st.start + (i / LAST) * (st.end - st.start);
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
   };
-
-  const handlePrevService = () => {
-    if (!isAnimating && selectedService > 0) {
-      setIsAnimating(true);
-      setSelectedService(prev => prev - 1);
-      setTimeout(() => setIsAnimating(false), 500);
-    }
-  };
-
-  const handleNextService = () => {
-    if (!isAnimating && selectedService < services.length - 1) {
-      setIsAnimating(true);
-      setSelectedService(prev => prev + 1);
-      setTimeout(() => setIsAnimating(false), 500);
-    }
-  };
-
-  if (!services || services.length === 0) {
-    return null;
-  }
-
-  const currentService = services[selectedService] || services[0];
 
   return (
-    <Box
-      id="services"
-      sx={{
-        minHeight: "65vh",
-        py: 2,
-        background: `linear-gradient(135deg, 
-          #0A192F 0%, 
-          #20407D 50%,
-          #0A192F 100%)`,
-        position: 'relative',
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'radial-gradient(circle at 20% 30%, rgba(64, 169, 255, 0.15) 0%, transparent 70%)',
-          pointerEvents: 'none'
-        }
-      }}
-    >
-      <Container maxWidth="lg">
-        <Typography
-          variant="h6"
-          sx={{
-            color: "#40A9FF",
-            fontWeight: 600,
-            mb: 0.5,
-            textAlign: "center"
-          }}
-        >
-          OUR SERVICES
-        </Typography>
-        <Typography
-          variant="h3"
-          sx={{
-            fontWeight: 700,
-            mb: 2,
-            textAlign: "center",
-            background: 'linear-gradient(45deg, #40A9FF 30%, #69C0FF 90%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
-          }}
-        >
-          What We Offer
-        </Typography>
+    <section id="services" className="vr-section vr-services" ref={sectionRef}>
+      <div
+        className={`vr-services__pin ${pinned ? "is-pinned" : ""}`}
+        ref={pinRef}
+      >
+        <div className="vr-wrap">
+          <Reveal as="span" className="vr-eyebrow">
+            What we offer
+          </Reveal>
+          <Reveal as="h2" className="vr-h2" delay={0.05}>
+            One team for the whole <span className="vr-gradient-text">product</span>
+          </Reveal>
+          <Reveal as="p" className="vr-lead vr-services__hint" delay={0.1}>
+            {pinned
+              ? "Keep scrolling — each step opens the next capability."
+              : "Six capabilities, one team."}
+          </Reveal>
 
-        <Box sx={{ position: "relative", minHeight: 250 }}>
-          {/* Mobile View */}
-          <Box
-            sx={{
-              display: { xs: "block", md: "none" },
-              '& .MuiCard-root': {
-                mb: 2,
-                background: `linear-gradient(135deg, 
-                  rgba(10, 25, 47, 0.9) 0%, 
-                  rgba(32, 64, 125, 0.9) 100%)`,
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(64, 169, 255, 0.2)',
-                transition: 'all 0.3s ease-in-out',
-                '&:hover': {
-                  transform: 'translateY(-5px)',
-                  boxShadow: '0 10px 30px rgba(64, 169, 255, 0.2)',
-                  border: '1px solid rgba(64, 169, 255, 0.4)'
-                }
-              }
-            }}
-          >
-            {services.map((service, index) => (
-              <Card
-                key={index}
-                sx={{
-                  p: 3,
-                  color: '#fff'
-                }}
-              >
-                <Box sx={{ mb: 2, color: '#40A9FF' }}>{React.createElement(service.icon, { sx: { fontSize: 40 } })}</Box>
-                <Typography variant="h5" sx={{ mb: 2, fontWeight: 600 }}>
-                  {service.title}
-                </Typography>
-                <Box sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
-                  {service.items.map((item, i) => (
-                    <Typography key={i} sx={{}}>
-                      • {item}
-                    </Typography>
-                  ))}
-                </Box>
-              </Card>
-            ))}
-          </Box>
-
-          {/* Desktop View */}
-          <Box
-            sx={{
-              display: { xs: "none", md: "block" },
-              position: "relative",
-              height: 450,
-              perspective: "2000px",
-              overflow: "hidden"
-            }}
-          >
-            {/* Navigation Buttons */}
-            <IconButton
-              onClick={handlePrevService}
-              disabled={selectedService === 0 || isAnimating}
-              sx={{
-                position: 'absolute',
-                left: 20,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 2,
-                color: '#40A9FF',
-                bgcolor: 'rgba(10, 25, 47, 0.8)',
-                backdropFilter: 'blur(10px)',
-                '&:hover': {
-                  bgcolor: 'rgba(32, 64, 125, 0.8)',
-                },
-                '&.Mui-disabled': {
-                  color: 'rgba(64, 169, 255, 0.3)',
-                }
-              }}
-            >
-              <KeyboardArrowLeftIcon sx={{ fontSize: 28 }} />
-            </IconButton>
-            <IconButton
-              onClick={handleNextService}
-              disabled={selectedService === services.length - 1 || isAnimating}
-              sx={{
-                position: 'absolute',
-                right: 20,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 2,
-                color: '#40A9FF',
-                bgcolor: 'rgba(10, 25, 47, 0.8)',
-                backdropFilter: 'blur(10px)',
-                '&:hover': {
-                  bgcolor: 'rgba(32, 64, 125, 0.8)',
-                },
-                '&.Mui-disabled': {
-                  color: 'rgba(64, 169, 255, 0.3)',
-                }
-              }}
-            >
-              <KeyboardArrowRightIcon sx={{ fontSize: 28 }} />
-            </IconButton>
-
-            <Box
-              sx={{
-                position: 'relative',
-                width: '100%',
-                height: '100%',
-                transformStyle: 'preserve-3d'
-              }}
-            >
-              {services.map((service, index) => {
-                const angle = (index - selectedService) * 60;
-                const radius = 350;
-                const z = radius * Math.cos((angle * Math.PI) / 180);
-                const x = radius * Math.sin((angle * Math.PI) / 180);
-                const scale = (z + radius) / (2 * radius);
-                const isSelected = index === selectedService;
-
-                return (
-                  <Card
-                    key={index}
-                    sx={{
-                      position: "absolute",
-                      top: "50%",
-                      left: "50%",
-                      transform: `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) scale(${scale})`,
-                      width: 300,
-                      height: 340,
-                      p: 2,
-                      transition: "all 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
-                      cursor: isAnimating ? "default" : "pointer",
-                      opacity: Math.max(0.3, scale),
-                      visibility: scale < 0.3 ? "hidden" : "visible",
-                      pointerEvents: isAnimating || !isSelected ? "none" : "auto",
-                      background: `linear-gradient(135deg, 
-                        rgba(10, 25, 47, ${scale}) 0%, 
-                        rgba(32, 64, 125, ${scale}) 100%)`,
-                      backdropFilter: 'blur(10px)',
-                      border: `1px solid rgba(64, 169, 255, ${scale * 0.4})`,
-                      boxShadow: isSelected ? '0 10px 30px rgba(64, 169, 255, 0.25)' : 'none',
-                      color: '#fff',
-                      '&:hover': isSelected ? {
-                        border: `1px solid rgba(64, 169, 255, ${scale * 0.8})`,
-                        boxShadow: '0 10px 30px rgba(64, 169, 255, 0.2)'
-                      } : {}
-                    }}
-                    onClick={() => handleCardClick(index)}
+          {/* Pinned stepped scroller (desktop, tall enough viewports) */}
+          <div className="vr-services__layout" hidden={!pinned}>
+            <div className="vr-services__sticky">
+              <div className="vr-services__index" role="tablist">
+                {SERVICES.map((s, i) => (
+                  <button
+                    key={s.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === active}
+                    className={`vr-service-tab ${i === active ? "is-active" : ""}`}
+                    onClick={() => goTo(i)}
                   >
-                    <Box
-                      sx={{
-                        mb: 1,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 1
-                      }}
-                    >
-                      <Box sx={{
-                        color: '#40A9FF',
-                        bgcolor: 'rgba(64, 169, 255, 0.1)',
-                        p: 0.75,
-                        borderRadius: 1,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transform: `scale(${scale})`,
-                        transformOrigin: 'left'
-                      }}>
-                        <Box component={service.icon} sx={{ fontSize: 24 }} />
-                      </Box>
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontWeight: 600,
-                          transform: `scale(${scale})`,
-                          transformOrigin: 'left',
-                          fontSize: '1.1rem'
-                        }}
-                      >
-                        {service.title}
-                      </Typography>
-                    </Box>
-                    <Box sx={{
-                      color: 'rgba(255, 255, 255, 0.85)',
-                      transform: `scale(${scale})`,
-                      transformOrigin: 'left',
-                      mt: '20px'
-                    }}>
-                      {service.items.map((item, i) => (
-                        <Typography
-                          key={i}
-                          sx={{
-                            mb: 1.25,
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 0.75,
-                            fontSize: '0.85rem',
-                            lineHeight: 1.6,
-                            letterSpacing: '0.3px',
-                            '& .MuiSvgIcon-root': {
-                              minWidth: '4px',
-                              mt: '1px'
-                            },
-                            '& span': {
-                              flex: 1,
-                              fontWeight: 300
-                            }
-                          }}
-                        >
-                          <FiberManualRecordIcon sx={{ fontSize: 4, color: '#40A9FF' }} />
-                          <span>{item}</span>
-                        </Typography>
-                      ))}
-                    </Box>
-                  </Card>
-                );
-              })}
-            </Box>
-          </Box>
-        </Box>
-      </Container>
-    </Box>
-  );
-};
+                    <span className="vr-service-tab__n">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+              <div className="vr-services__count">
+                <span>{String(active + 1).padStart(2, "0")}</span>
+                <i />
+                <span>{String(SERVICES.length).padStart(2, "0")}</span>
+                <div className="vr-services__bar">
+                  <div
+                    style={{
+                      transform: `scaleX(${(active + 1) / SERVICES.length})`,
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
 
-export default Services;
+            <div className="vr-services__stage">
+              {SERVICES.map((s, i) => (
+                <div
+                  key={s.label}
+                  className={`vr-service-panel vr-services__panel ${
+                    i === active ? "is-active" : ""
+                  }`}
+                  aria-hidden={i !== active}
+                >
+                  <Panel svc={s} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Fallback: plain stacked list (mobile, short viewports, reduced-motion) */}
+          <div className="vr-services__list" hidden={pinned}>
+            {SERVICES.map((s) => (
+              <div className="vr-service-panel" key={s.label}>
+                <Panel svc={s} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

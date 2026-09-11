@@ -1,48 +1,24 @@
-import { Fab, useScrollTrigger, Zoom } from '@mui/material';
-import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import { Box } from '@mui/material';
+import { useEffect, useState } from "react";
+import { IconUp } from "./icons";
+import { scrollToId } from "../lib/smoothScroll";
 
-const BackToTop = () => {
-  const trigger = useScrollTrigger({
-    disableHysteresis: true,
-    threshold: 100,
-  });
+export default function BackToTop() {
+  const [visible, setVisible] = useState(false);
 
-  const handleClick = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <Zoom in={trigger}>
-      <Box
-        role="presentation"
-        sx={{
-          position: 'fixed',
-          bottom: 32,
-          right: 32,
-          zIndex: 1000,
-        }}
-      >
-        <Fab
-          onClick={handleClick}
-          color="secondary"
-          size="small"
-          aria-label="scroll back to top"
-          sx={{
-            '&:hover': {
-              transform: 'scale(1.1)',
-              transition: 'transform 0.2s',
-            },
-          }}
-        >
-          <KeyboardArrowUpIcon sx={{color:'white'}} />
-        </Fab>
-      </Box>
-    </Zoom>
+    <button
+      className={`vr-totop ${visible ? "is-visible" : ""}`}
+      aria-label="Back to top"
+      onClick={() => scrollToId("#home")}
+    >
+      <IconUp style={{ width: 18, height: 18 }} />
+    </button>
   );
-};
-
-export default BackToTop;
+}

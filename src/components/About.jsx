@@ -1,225 +1,98 @@
-import { Box, Container, Grid, Typography, useTheme, Card } from "@mui/material";
-import { motion } from "framer-motion";
-import CodeIcon from "@mui/icons-material/Code";
-import SpeedIcon from "@mui/icons-material/Speed";
-import SecurityIcon from "@mui/icons-material/Security";
-import SupportAgentIcon from "@mui/icons-material/SupportAgent";
-import HandshakeIcon from '@mui/icons-material/Handshake';
-import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
+import Reveal from "./Reveal";
+import {
+  IconCode,
+  IconBolt,
+  IconShield,
+  IconUsers,
+  IconSpark,
+  IconGlobe,
+} from "./icons";
 
-const About = () => {
-  const theme = useTheme();
+const FEATURES = [
+  {
+    icon: <IconCode />,
+    title: "Modern Development",
+    description:
+      "The latest frameworks and tooling, used with intent — not hype — to build fast, maintainable products.",
+  },
+  {
+    icon: <IconBolt />,
+    title: "Fast Delivery",
+    description:
+      "A tight build loop that turns ideas into shippable software in weeks, not quarters.",
+  },
+  {
+    icon: <IconShield />,
+    title: "Security First",
+    description:
+      "Authentication, data protection and safe defaults baked in from the first commit.",
+  },
+  {
+    icon: <IconUsers />,
+    title: "Personal Attention",
+    description:
+      "You talk directly to the people building your product. No layers, no hand-offs.",
+  },
+  {
+    icon: <IconSpark />,
+    title: "Quality Focus",
+    description:
+      "Tested, reviewed and documented. We treat polish as part of the spec.",
+  },
+  {
+    icon: <IconGlobe />,
+    title: "Reliable Support",
+    description:
+      "We stay on after launch — monitoring, iterating and keeping things running.",
+  },
+];
 
-  const features = [
-    {
-      icon: <CodeIcon sx={{ fontSize: 40 }} />,
-      title: "Modern Development",
-      description: "Utilizing the latest technologies and frameworks to build cutting-edge solutions."
-    },
-    {
-      icon: <SpeedIcon sx={{ fontSize: 40 }} />,
-      title: "Fast Delivery",
-      description: "Efficient development process to bring your ideas to life quickly."
-    },
-    {
-      icon: <SecurityIcon sx={{ fontSize: 40 }} />,
-      title: "Security First",
-      description: "Built-in security measures to protect your data from day one."
-    },
-    {
-      icon: <HandshakeIcon sx={{ fontSize: 40 }} />,
-      title: "Personal Attention",
-      description: "Direct communication and collaboration throughout your project."
-    },
-    {
-      icon: <WorkspacePremiumIcon sx={{ fontSize: 40 }} />,
-      title: "Quality Focus",
-      description: "Committed to delivering high-quality, well-tested solutions."
-    },
-    {
-      icon: <SupportAgentIcon sx={{ fontSize: 40 }} />,
-      title: "Reliable Support",
-      description: "Dedicated support to ensure your project runs smoothly."
-    }
-  ];
+const STATS = [
+  { num: "5+", label: "Products shipped" },
+  { num: "3+", label: "Industries served" },
+  { num: "100%", label: "Self-hosted AI option" },
+  { num: "24/7", label: "Post-launch support" },
+];
 
+export default function About() {
   return (
-    <Box
-      id="about"
-      sx={{
-        py: 10,
-        background: `linear-gradient(135deg, 
-          #0B1120 0%, 
-          #1A237E 50%,
-          #0B1120 100%)`,
-        position: 'relative',
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'radial-gradient(circle at 20% 30%, rgba(64, 196, 255, 0.2) 0%, transparent 70%)',
-          pointerEvents: 'none'
-        }
-      }}
-    >
-      <Container>
-        <Grid container spacing={6}>
-          {/* Left side - Main content */}
-          <Grid item xs={12} md={6}>
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <Typography
-                variant="h6"
-                sx={{
-                  color: "#40C4FF",
-                  fontWeight: 600,
-                  mb: 2
-                }}
-              >
-                ABOUT US
-              </Typography>
-              <Typography
-                variant="h3"
-                sx={{
-                  fontWeight: 700,
-                  mb: 4,
-                  background: 'linear-gradient(45deg, #40C4FF 30%, #00B0FF 90%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent'
-                }}
-              >
-                Transforming Ideas into Digital Excellence
-              </Typography>
-              <Typography
-                variant="body1"
-                sx={{
-                  mb: 3,
-                  fontSize: "1.1rem",
-                  color: "rgba(255, 255, 255, 0.8)",
-                  lineHeight: 1.8
-                }}
-              >
-                We're a dynamic team of passionate developers and innovators, ready to bring fresh perspectives to your digital challenges. Armed with cutting-edge technologies and creative thinking, we're here to transform your ideas into powerful, modern solutions.
-              </Typography>
-              <Box
-                sx={{
-                  mt: 4,
-                  p: 3,
-                  borderRadius: 2,
-                  bgcolor: 'background.paper',
-                  boxShadow: '0 4px 24px rgba(0,0,0,0.1)',
-                  border: '1px solid rgba(255,255,255,0.1)'
-                }}
-              >
-                <Grid container spacing={3}>
-                  <Grid item xs={6}>
-                    <Typography variant="h6" color="#40C4FF" sx={{ fontWeight: 700, mb: 1 }}>
-                      Innovation
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Fresh ideas and modern solutions
-                    </Typography>
-                  </Grid>
-                  <Grid item xs={6}>
-                    <Typography variant="h6" color="#40C4FF" sx={{ fontWeight: 700, mb: 1 }}>
-                      Dedication
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Committed to your success
-                    </Typography>
-                  </Grid>
-                </Grid>
-              </Box>
-            </motion.div>
-          </Grid>
+    <section id="about" className="vr-section">
+      <div className="vr-wrap">
+        <div style={{ maxWidth: 760 }}>
+          <Reveal as="span" className="vr-eyebrow">
+            About VRSoftec
+          </Reveal>
+          <Reveal as="h2" className="vr-h2" delay={0.05}>
+            Turning ideas into{" "}
+            <span className="vr-gradient-text">digital products</span> people
+            actually use
+          </Reveal>
+          <Reveal as="p" className="vr-lead" delay={0.1}>
+            We're a focused team of engineers, designers and AI builders. We
+            partner with founders and companies to design, build and run software
+            — from a single landing page to a full AI platform like VR Pulse.
+          </Reveal>
+        </div>
 
-          {/* Right side - Feature cards */}
-          <Grid item xs={12} md={6}>
-            <Grid container spacing={2}>
-              {features.map((feature, index) => (
-                <Grid item xs={12} sm={6} key={index}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <Card
-                      sx={{
-                        p: 3,
-                        height: 200,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        background: `linear-gradient(135deg, 
-                          rgba(26, 35, 126, 0.9) 0%, 
-                          rgba(21, 101, 192, 0.9) 100%)`,
-                        backdropFilter: 'blur(10px)',
-                        border: '1px solid rgba(64, 196, 255, 0.2)',
-                        transition: 'all 0.3s ease-in-out',
-                        position: 'relative',
-                        overflow: 'hidden',
-                        '&::before': {
-                          content: '""',
-                          position: 'absolute',
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          background: 'radial-gradient(circle at 100% 100%, rgba(64, 196, 255, 0.3) 0%, transparent 50%)',
-                          opacity: 0,
-                          transition: 'opacity 0.3s ease-in-out'
-                        },
-                        '&:hover': {
-                          transform: 'translateY(-5px)',
-                          boxShadow: '0 10px 30px rgba(64, 196, 255, 0.2)',
-                          border: '1px solid rgba(64, 196, 255, 0.4)',
-                          '&::before': {
-                            opacity: 1
-                          }
-                        }
-                      }}
-                    >
-                      <Box 
-                        sx={{ 
-                          color: '#40C4FF',
-                          mb: 2,
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 1
-                        }}
-                      >
-                        {feature.icon}
-                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#fff' }}>
-                          {feature.title}
-                        </Typography>
-                      </Box>
-                      <Typography 
-                        variant="body2" 
-                        sx={{
-                          flexGrow: 1,
-                          lineHeight: 1.6,
-                          color: 'rgba(255, 255, 255, 0.8)'
-                        }}
-                      >
-                        {feature.description}
-                      </Typography>
-                    </Card>
-                  </motion.div>
-                </Grid>
-              ))}
-            </Grid>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+        <div className="vr-stats" style={{ marginTop: 56 }}>
+          {STATS.map((s) => (
+            <div className="vr-stats__item" key={s.label}>
+              <div className="vr-stats__num vr-gradient-text">{s.num}</div>
+              <div className="vr-stats__label">{s.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="vr-grid vr-grid--3">
+          {FEATURES.map((f, i) => (
+            <Reveal className="vr-card" key={f.title} delay={(i % 3) * 0.08}>
+              <div className="vr-card__icon">{f.icon}</div>
+              <h3>{f.title}</h3>
+              <p>{f.description}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default About;
+}
