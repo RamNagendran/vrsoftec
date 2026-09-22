@@ -35,9 +35,9 @@ const AUDIENCE = [
 const BLOCKS = [
   {
     image: imgWorkflow,
-    kicker: "01 — Workflow automation",
+    kicker: "01. Workflow automation",
     title: "Turn repetitive work into automated flows",
-    body: "We map a process end to end — intake, data entry, enrichment, routing, approvals, reporting — and rebuild it as an automation that runs on its own. Your team handles the edge cases; the system does the other 90%.",
+    body: "We map a process end to end, from intake and data entry through enrichment, routing, approvals and reporting, then rebuild it as an automation that runs on its own. Your team handles the edge cases; the system does the other 90%.",
     points: [
       "Document, invoice and form processing",
       "Cross-app sync across CRM, email, sheets and ERP",
@@ -46,18 +46,18 @@ const BLOCKS = [
   },
   {
     image: imgAgent,
-    kicker: "02 — AI agents that act",
+    kicker: "02. AI agents that act",
     title: "Agents that research, decide and do",
-    body: "Not just a chatbot. Agents that pull the information they need, make a call against your rules, and take the next action across your tools — with a human approval step wherever a mistake would be expensive.",
+    body: "These go beyond a chatbot. They pull the information they need, make a call against your rules, and take the next action across your tools, with a human approval step wherever a mistake would be expensive.",
     points: [
-      "Lead research and outreach — this powers VR Pulse",
+      "Lead research and outreach, the engine behind VR Pulse",
       "Support ticket triage with drafted replies",
       "Back-office reconciliation and data clean-up",
     ],
   },
   {
     image: imgKnowledge,
-    kicker: "03 — Knowledge assistants",
+    kicker: "03. Knowledge assistants",
     title: "Answers straight from your own documents",
     body: "A private assistant that reads your contracts, SOPs, product docs and past tickets, then answers questions with citations you can check. Onboard staff faster, cut the repeat questions, brief anyone in seconds.",
     points: [
@@ -68,9 +68,9 @@ const BLOCKS = [
   },
   {
     image: imgPrivate,
-    kicker: "04 — Private & self-hosted",
+    kicker: "04. Private and self-hosted",
     title: "Your data never leaves your walls",
-    body: "Every engagement can run entirely on infrastructure you control. Patient records, financials, IP and prospect lists are processed by self-hosted models — no third-party AI vendor, no per-token bill, and nothing of yours is used for training.",
+    body: "Every engagement can run entirely on infrastructure you control. Patient records, financials, IP and prospect lists are processed by self-hosted models, so there's no third-party AI vendor, no per-token bill, and nothing of yours used for training.",
     points: [
       "On-premise or in your own private cloud",
       "Full audit logs and role-based access",
@@ -86,7 +86,7 @@ export default function AIConsulting() {
         <div className="vr-ai__top">
           <div>
             <Reveal as="span" className="vr-eyebrow vr-ai__badge">
-              <IconSpark style={{ width: 13, height: 13 }} /> Our focus — AI Consultations
+              <IconSpark style={{ width: 13, height: 13 }} /> Our focus: AI Consultations
             </Reveal>
             <Reveal as="h2" className="vr-h2" delay={0.05}>
               Automation and AI workflows for your{" "}
@@ -94,8 +94,8 @@ export default function AIConsulting() {
             </Reveal>
             <Reveal as="p" className="vr-lead" delay={0.1}>
               We help companies and solo operators put AI to work on the boring,
-              repetitive parts of the business — the intake forms, the follow-ups,
-              the research, the reporting. We scope one real workflow, prove it
+              repetitive parts of the business: intake forms, follow-ups,
+              research, reporting. We scope one real workflow, prove it
               pays off, then scale what works. Every engagement can run on private,
               self-hosted models.
             </Reveal>

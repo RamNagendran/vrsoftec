@@ -31,7 +31,7 @@ const STAGES = [
 const WHY = [
   {
     title: "Personalization at scale",
-    body: "Every email is built from real research on that specific company and person — not a mail-merge token.",
+    body: "Every email is built from real research on that specific company and person, not pulled from a mail-merge token.",
   },
   {
     title: "Runs the whole sequence",
@@ -51,17 +51,17 @@ const FEATURES = [
   {
     icon: <IconSearch />,
     title: "AI Prospect Research Agent",
-    body: "Crawls the company's About, Team and Contact pages, then web search, news and LinkedIn — up to 14 sources per lead, with a headless-browser fallback. You get a company profile, priorities, challenges, real buying triggers, talking points, decision-maker background and a 0–100 confidence score with cited sources. Cached, so no company is researched twice.",
+    body: "Crawls the company's About, Team and Contact pages, then web search, news and LinkedIn, drawing on up to 14 sources per lead with a headless-browser fallback. You get a company profile, priorities, challenges, real buying triggers, talking points, decision-maker background and a 0-100 confidence score with cited sources. Results are cached, so no company gets researched twice.",
   },
   {
     icon: <IconPen />,
     title: "AI Email Writer",
-    body: "Personalized cold emails grounded in the research packet, not templates. 8 tones, 3 lengths, a custom call-to-action, curiosity-driven subject lines and clean HTML — ready to send.",
+    body: "Personalized cold emails grounded in the research packet, not templates. 8 tones, 3 lengths, a custom call-to-action, curiosity-driven subject lines and clean HTML, ready to send.",
   },
   {
     icon: <IconRepeat />,
     title: "Automated Follow-Ups",
-    body: "Up to three follow-ups per lead that escalate on their own — gentle reminder, value proposition, final attempt. Timezone-aware, written in your tone, and cancelled the moment the prospect replies.",
+    body: "Up to three follow-ups per lead that escalate on their own: a gentle reminder, a value proposition, then a final attempt. Timezone-aware, written in your tone, and cancelled the moment the prospect replies.",
   },
   {
     icon: <IconGrid />,
@@ -96,12 +96,12 @@ const FEATURES = [
   {
     icon: <IconGlobe />,
     title: "Multi-Client / Agency Workspace",
-    body: "One account, many clients — each with its own domain, product description, audience, DNS setup, sender identities and business address. Assign reps to specific clients and identities, with plan-based limits.",
+    body: "One account, many clients, each with its own domain, product description, audience, DNS setup, sender identities and business address. Assign reps to specific clients and identities, with plan-based limits.",
   },
   {
     icon: <IconUsers />,
     title: "Team Performance",
-    body: "Admin view of results per rep — activity, output and reply rates — with drill-down into any team member.",
+    body: "Admin view of results per rep, covering activity, output and reply rates, with drill-down into any team member.",
   },
   {
     icon: <IconShield />,
@@ -111,8 +111,8 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  "Add your leads — upload a CSV or Excel list, or add a single prospect.",
-  "Set the brief — product, audience, tone, length and call-to-action.",
+  "Add your leads: upload a CSV or Excel list, or add a single prospect.",
+  "Set the brief: product, audience, tone, length and call-to-action.",
   "VR Pulse researches every lead from public sources and builds a profile.",
   "It writes a personalized email and LinkedIn message for each one.",
   "You review and approve.",
@@ -150,7 +150,7 @@ export default function VRPulse() {
             </Reveal>
             <Reveal as="p" className="vr-pulse__tag" delay={0.1}>
               AI outreach that researches every lead, writes the email, sends it,
-              and follows up — on its own.
+              and follows up on its own.
             </Reveal>
             <Reveal as="p" className="vr-lead" delay={0.12}>
               VR Pulse is an AI-powered lead generation and sales outreach
@@ -239,7 +239,7 @@ export default function VRPulse() {
           <div className="vr-pulse__client-copy">
             <span>VR Pulse client</span>
             <p>
-              <strong>Nikura Solutions Pvt. Ltd.</strong> — a Chennai-based B2B
+              <strong>Nikura Solutions Pvt. Ltd.</strong>, a Chennai-based B2B
               prospecting and appointment-setting firm ("100% Results, 0% Risk")
               running appointment setting, market research, data enrichment and
               business events. VR Pulse powers the research-and-outreach engine

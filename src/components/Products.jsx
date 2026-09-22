@@ -44,8 +44,8 @@ export default function Products() {
           Proven <span className="vr-gradient-text">product blueprints</span>
         </Reveal>
         <Reveal as="p" className="vr-lead" delay={0.1}>
-          Platforms we've built before and can tailor to your business — a
-          head start on the common parts so we spend the budget on what makes
+          Platforms we've built before and can tailor to your business, giving you
+          a head start on the common parts so we spend the budget on what makes
           you different.
         </Reveal>
 

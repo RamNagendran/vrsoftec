@@ -45,8 +45,8 @@ export default function Footer() {
             </div>
             <p>
               Your trusted technology partner. Responsive mobile apps,
-              trend-setting websites and AI products — including VR Pulse,
-              autonomous AI sales outreach.
+              trend-setting websites and AI products, including VR Pulse,
+              our autonomous AI sales outreach platform.
             </p>
           </div>
 

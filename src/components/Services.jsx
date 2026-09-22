@@ -194,7 +194,7 @@ export default function Services() {
           </Reveal>
           <Reveal as="p" className="vr-lead vr-services__hint" delay={0.1}>
             {pinned
-              ? "Keep scrolling — each step opens the next capability."
+              ? "Keep scrolling to open the next capability."
               : "Six capabilities, one team."}
           </Reveal>
 

@@ -12,7 +12,7 @@ const MARQUEE = [
   "Responsive Mobile Apps",
   "Trend-Setting Websites",
   "AI Consulting",
-  "VR Pulse — AI Outreach",
+  "VR Pulse AI Outreach",
   "Cloud & Backend",
   "Product Engineering",
 ];
@@ -103,8 +103,8 @@ export default function Herosection() {
 
             <p className="vr-hero__sub js-hero">
               VRSoftec ships responsive mobile apps, trend-setting websites and
-              AI-powered software — and builds VR Pulse, autonomous AI outreach
-              that researches, writes, sends and follows up on its own.
+              AI-powered software, and builds VR Pulse, an autonomous AI outreach
+              tool that researches, writes, sends and follows up on its own.
             </p>
 
             <div className="vr-hero__cta js-hero">
@@ -120,7 +120,7 @@ export default function Herosection() {
             </div>
 
             <div className="vr-hero__trust js-hero">
-              <b>40+</b> products shipped
+              <b>5+</b> products shipped
               <span className="sep" />
               <b>VR Pulse</b> in production
               <span className="sep" />

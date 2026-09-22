@@ -5,7 +5,7 @@ import { useEffect } from "react";
  * wrapped in <Reveal>. Staggers siblings. Uses its own .vr-auto / .vr-auto--in
  * classes so it can't collide with <Reveal>.
  *
- * Re-entrant: safe under React StrictMode's double-invoke — each run re-collects
+ * Re-entrant: safe under React StrictMode's double-invoke. Each run re-collects
  * every not-yet-revealed target and re-observes it.
  */
 const SELECTORS = [

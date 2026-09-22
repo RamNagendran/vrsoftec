@@ -60,7 +60,7 @@ export default function ContactUs() {
           Tell us what you're <span className="vr-gradient-text">building</span>
         </Reveal>
         <Reveal as="p" className="vr-lead" delay={0.1}>
-          A landing page, a mobile app, an AI workflow or a VR Pulse rollout —
+          A landing page, a mobile app, an AI workflow or a VR Pulse rollout:
           send a few lines and we'll come back with a plan.
         </Reveal>
 

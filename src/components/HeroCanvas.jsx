@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Animated constellation / particle field for the hero background.
- * Pure canvas 2D — no dependencies, respects reduced-motion.
+ * Pure canvas 2D, no dependencies, respects reduced-motion.
  */
 export default function HeroCanvas() {
   const canvasRef = useRef(null);

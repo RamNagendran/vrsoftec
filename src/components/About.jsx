@@ -13,7 +13,7 @@ const FEATURES = [
     icon: <IconCode />,
     title: "Modern Development",
     description:
-      "The latest frameworks and tooling, used with intent — not hype — to build fast, maintainable products.",
+      "The latest frameworks and tooling, chosen for the job and not for the hype, to build fast, maintainable products.",
   },
   {
     icon: <IconBolt />,
@@ -43,7 +43,7 @@ const FEATURES = [
     icon: <IconGlobe />,
     title: "Reliable Support",
     description:
-      "We stay on after launch — monitoring, iterating and keeping things running.",
+      "We stay on after launch, monitoring, iterating and keeping things running.",
   },
 ];
 
@@ -69,8 +69,8 @@ export default function About() {
           </Reveal>
           <Reveal as="p" className="vr-lead" delay={0.1}>
             We're a focused team of engineers, designers and AI builders. We
-            partner with founders and companies to design, build and run software
-            — from a single landing page to a full AI platform like VR Pulse.
+            partner with founders and companies to design, build and run software,
+            from a single landing page to a full AI platform like VR Pulse.
           </Reveal>
         </div>
 

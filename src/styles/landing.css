@@ -1,5 +1,5 @@
 /* ============================================================
-   VRSoftec — Landing design system
+   VRSoftec: Landing design system
    Dark, premium, Apple / Antigravity inspired
    ============================================================ */
 
@@ -94,7 +94,7 @@ img {
 }
 
 /* scroll-driven shrink/darken as a section is covered by the next.
-   Progressive enhancement — no effect where unsupported. */
+   Progressive enhancement: no effect where unsupported. */
 @supports (animation-timeline: view()) {
   @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
     .vr-section:not(#services) {
@@ -874,7 +874,7 @@ img {
 }
 
 /* ============================================================
-   SERVICES — pinned stepped scroller
+   SERVICES: pinned stepped scroller
    ============================================================ */
 /* GSAP pin needs an unclipped ancestor; let the pin element own the spacing */
 #services {
@@ -1126,7 +1126,7 @@ img {
 }
 
 /* ============================================================
-   AI CONSULTING — highlight section
+   AI CONSULTING: highlight section
    ============================================================ */
 .vr-ai {
   background:
@@ -1291,7 +1291,7 @@ img {
     opacity: 0.2;
   }
 }
-/* who it's for — chip row */
+/* who it's for: chip row */
 .vr-ai__for {
   margin-top: 64px;
 }
@@ -1331,7 +1331,7 @@ img {
   background: var(--surface-strong);
 }
 
-/* illustrated alternating blocks — replaces the 9 accordion points */
+/* illustrated alternating blocks: replaces the 9 accordion points */
 .vr-ai__blocks {
   margin-top: 76px;
   display: grid;
@@ -1444,7 +1444,7 @@ img {
 }
 
 /* ============================================================
-   VR PULSE — product spotlight
+   VR PULSE: product spotlight
    ============================================================ */
 .vr-pulse {
   background:
@@ -1546,7 +1546,7 @@ img {
   color: var(--text-mute);
 }
 
-/* "Why" — one divided band instead of 4 cards */
+/* "Why": one divided band instead of 4 cards */
 .vr-band {
   margin-top: 44px;
   display: grid;
@@ -1580,7 +1580,7 @@ img {
   line-height: 1.6;
 }
 
-/* "Features" — spec-sheet rows instead of 12 cards */
+/* "Features": spec-sheet rows instead of 12 cards */
 .vr-spec {
   margin-top: 34px;
   border-top: 1px solid var(--border);
@@ -1731,7 +1731,7 @@ img {
 }
 
 /* ============================================================
-   SOLUTIONS — minimal index (rule-topped cells, no card fill)
+   SOLUTIONS: minimal index (rule-topped cells, no card fill)
    ============================================================ */
 .vr-index {
   margin-top: 58px;

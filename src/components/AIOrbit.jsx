@@ -1,4 +1,4 @@
-/* Rich AI "core" visualization — pure SVG, CSS/SMIL animated, theme-tinted. */
+/* Rich AI "core" visualization: pure SVG, CSS/SMIL animated, theme-tinted. */
 
 const NODE_A = [
   // r = 200 ring, 3 nodes
