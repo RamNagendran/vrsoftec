@@ -58,8 +58,8 @@ export default function HeroCanvas() {
 
         const dx = p.x - mouse.x;
         const dy = p.y - mouse.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 130) {
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 130 && dist > 0) {
           const f = (130 - dist) / 130;
           p.x += (dx / dist) * f * 1.4;
           p.y += (dy / dist) * f * 1.4;
@@ -73,8 +73,11 @@ export default function HeroCanvas() {
 
         for (let j = i + 1; j < particles.length; j += 1) {
           const q = particles[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 116) {
+          const ex = p.x - q.x;
+          const ey = p.y - q.y;
+          const d2 = ex * ex + ey * ey;
+          if (d2 < 13456) {
+            const d = Math.sqrt(d2);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -86,10 +89,32 @@ export default function HeroCanvas() {
         }
       }
       ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(draw);
+      raf = running ? requestAnimationFrame(draw) : 0;
     };
 
+    // Only animate while the hero is on screen and the tab is visible.
+    let onScreen = true;
+    let running = false;
+    const sync = () => {
+      const should = onScreen && !document.hidden && !prefersReduced;
+      if (should && !running) {
+        running = true;
+        raf = requestAnimationFrame(draw);
+      } else if (!should && running) {
+        running = false;
+        cancelAnimationFrame(raf);
+      }
+    };
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(([e]) => {
+            onScreen = e.isIntersecting;
+            sync();
+          })
+        : null;
+
     const onMove = (e) => {
+      if (!running) return; // avoid forcing layout on every mousemove when hidden
       const rect = canvas.getBoundingClientRect();
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
@@ -109,11 +134,16 @@ export default function HeroCanvas() {
     } else {
       window.addEventListener("mousemove", onMove);
       window.addEventListener("mouseleave", onLeave);
-      raf = requestAnimationFrame(draw);
+      document.addEventListener("visibilitychange", sync);
+      if (io) io.observe(canvas);
+      sync();
     }
 
     return () => {
+      running = false;
       cancelAnimationFrame(raf);
+      if (io) io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);

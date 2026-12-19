@@ -229,3 +229,43 @@ export const IconPlug = (p) => (
     <path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5" />
   </svg>
 );
+export const IconLayers = (p) => (
+  <svg {...base} {...p}>
+    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+    <path d="m3 13 9 5 9-5" />
+  </svg>
+);
+export const IconReceipt = (p) => (
+  <svg {...base} {...p}>
+    <path d="M6 2h12v20l-3-2-3 2-3-2-3 2Z" />
+    <path d="M9 7h6M9 11h6M9 15h4" />
+  </svg>
+);
+export const IconLock = (p) => (
+  <svg {...base} {...p}>
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+  </svg>
+);
+export const IconDownload = (p) => (
+  <svg {...base} {...p}>
+    <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
+  </svg>
+);
+export const IconAlert = (p) => (
+  <svg {...base} {...p}>
+    <path d="M12 3 2 20h20L12 3Z" />
+    <path d="M12 10v4M12 17.5v.01" />
+  </svg>
+);
+export const IconBox = (p) => (
+  <svg {...base} {...p}>
+    <path d="m21 8-9-5-9 5v8l9 5 9-5V8Z" />
+    <path d="m3 8 9 5 9-5M12 13v8" />
+  </svg>
+);
+export const IconPlus = (p) => (
+  <svg {...base} {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);

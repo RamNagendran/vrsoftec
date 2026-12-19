@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const LINKS = [
   { name: "Services", href: "#services" },
   { name: "AI Consulting", href: "#ai-consulting" },
-  { name: "VR Pulse", href: "#vr-pulse" },
+  { name: "Our Work", href: "#work" },
   { name: "Solutions", href: "#solutions" },
   { name: "About", href: "#about" },
 ];

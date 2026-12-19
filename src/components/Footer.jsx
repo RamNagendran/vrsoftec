@@ -26,6 +26,8 @@ const COLS = [
     heading: "Company",
     links: [
       ["About", "#about"],
+      ["Our Work", "#work"],
+      ["Crumb Track", "#crumb-track"],
       ["Solutions", "#solutions"],
       ["Contact", "#contact"],
     ],

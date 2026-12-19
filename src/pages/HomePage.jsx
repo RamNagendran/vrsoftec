@@ -2,11 +2,12 @@ import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSmoothScroll } from "../lib/smoothScroll";
 import { useAutoReveal } from "../lib/autoReveal";
+import { usePauseOffscreen } from "../lib/pauseOffscreen";
 import Herosection from "../components/Herosection";
 import About from "../components/About";
 import Services from "../components/Services";
 import AIConsulting from "../components/AIConsulting";
-import VRPulse from "../components/VRPulse";
+import Work from "../components/work/Work";
 import Products from "../components/Products";
 import ContactUs from "../components/ContactUs";
 import Footer from "../components/Footer";
@@ -15,6 +16,7 @@ import BackToTop from "../components/BackToTop";
 export default function HomePage() {
   useSmoothScroll();
   useAutoReveal();
+  usePauseOffscreen();
 
   useEffect(() => {
     // let layout settle, then recalc triggers (images, fonts)
@@ -33,7 +35,7 @@ export default function HomePage() {
       <About />
       <Services />
       <AIConsulting />
-      <VRPulse />
+      <Work />
       <Products />
       <ContactUs />
       <Footer />

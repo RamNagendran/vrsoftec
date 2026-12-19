@@ -26,9 +26,11 @@ export function useSmoothScroll() {
     }
 
     const lenis = new Lenis({
-      lerp: 0.1,
+      // Higher lerp = page follows the wheel/trackpad more tightly.
+      // 0.1 left a long "glide" after you stopped scrolling.
+      lerp: 0.2,
       smoothWheel: true,
-      touchMultiplier: 1.6,
+      wheelMultiplier: 1,
     });
     lenisInstance = lenis;
 
@@ -46,6 +48,7 @@ export function useSmoothScroll() {
       if (!link) return;
       const id = link.getAttribute("href");
       if (!id || id === "#") return;
+      announce(id);
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
@@ -62,7 +65,13 @@ export function useSmoothScroll() {
   }, []);
 }
 
+/** Lets sections react to in-page links (e.g. the Work showcase picks a project). */
+function announce(id) {
+  window.dispatchEvent(new CustomEvent("vr:goto", { detail: id }));
+}
+
 export function scrollToId(id) {
+  announce(id);
   const target = document.querySelector(id);
   if (!target) return;
   if (lenisInstance) {

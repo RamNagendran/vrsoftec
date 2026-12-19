@@ -113,18 +113,16 @@ export default function Herosection() {
               </button>
               <button
                 className="vr-btn vr-btn--ghost"
-                onClick={() => scrollToId("#vr-pulse")}
+                onClick={() => scrollToId("#work")}
               >
-                Explore VR Pulse
+                See our work
               </button>
             </div>
 
             <div className="vr-hero__trust js-hero">
               <b>5+</b> products shipped
               <span className="sep" />
-              <b>VR Pulse</b> in production
-              <span className="sep" />
-              Client&nbsp;· Nikura Solutions
+              <b>VR Pulse</b> &amp; <b>Crumb Track</b> live with clients
             </div>
           </div>
 
